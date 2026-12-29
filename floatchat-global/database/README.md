@@ -1,0 +1,4 @@
+# Database module
+Requires Python 3.10+, existing ingestion and processing packages, duckdb, pyarrow, psycopg[binary]. Set DATABASE_URL for PostgreSQL migrations (`python -m database.postgres_client`). Use `with database.duckdb_client.connect() as con:` and `OceanQuery('TEMP').execute(con)` from database.query_builder.
+
+The catalog reads active generation pointers only. Keep old generations while queries are active. This is an initial analytical implementation: opening a connection enumerates all published files, so global-scale compaction and persistent catalog snapshots are still required. Source precedence is provisional: individual core and BGC files are preferred over synthetic files to avoid obvious duplication; profile index matching and BGC coverage need validation against real Argo data. No arbitrary AI SQL is accepted. PostgreSQL stores application metadata only. No live integration or performance testing performed.

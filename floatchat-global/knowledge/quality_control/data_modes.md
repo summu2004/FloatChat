@@ -1,0 +1,2 @@
+# Data modes
+R: real-time; A: adjusted real-time; D: delayed mode. For R use raw values and raw QC; for A/D use adjusted values and adjusted QC under the default processing policy. Do not silently substitute raw values when adjusted values are missing. BGC parameters can have individual PARAMETER_DATA_MODE values. Preserve adjusted errors and source provenance. Report policy and exclusions; delayed mode is not a guarantee that every measurement is valid.

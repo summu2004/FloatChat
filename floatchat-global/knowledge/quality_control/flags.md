@@ -1,0 +1,2 @@
+# Quality control
+Default FloatChat policy accepts measurement QC flags 1 (good) and 2 (probably good). 0 means no QC, 3 probably bad, 4 bad, 5 changed, 8 estimated, 9 missing; 6 and 7 are not generally used for Argo profile measurement QC. Consult the applicable Argo manual for variable-specific rules. Keep rejected values for audit. Position and time QC are independent of measurement QC. Missing or unknown flags must not silently pass strict filters.

@@ -1,0 +1,1 @@
+import type {Query} from '../../types';export default function DateRange({q,set}:{q:Query;set:(q:Query)=>void}){return <><label>Start (UTC)<input type='date' value={q.start??''} onChange={e=>set({...q,start:e.target.value||undefined})}/></label><label>End (exclusive UTC)<input type='date' value={q.end??''} onChange={e=>set({...q,end:e.target.value||undefined})}/></label></>}

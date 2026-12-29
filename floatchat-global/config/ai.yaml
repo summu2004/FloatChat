@@ -1,0 +1,10 @@
+qwen:
+  base_url_env: QWEN_BASE_URL
+  model_env: QWEN_MODEL
+  api_key_env: QWEN_API_KEY
+  timeout_seconds: 120
+  temperature: 0.1
+rag:
+  directory: knowledge
+  retrieval: lexical
+  top_k: 5

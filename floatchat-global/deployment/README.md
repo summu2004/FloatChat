@@ -1,0 +1,5 @@
+# Deployment
+Build from project root: `docker build -f deployment/backend.Dockerfile -t floatchat-backend .`.
+The reverse proxy assumes Compose services named backend (8000) and frontend (80). Mount nginx.conf into the proxy at /etc/nginx/conf.d/default.conf. Configure TLS at the public ingress before exposing the application. Mount the data root and set ARGO_DATA_ROOT and Qwen settings via environment variables. Ensure UID 10001 can access the mounted data. Exclude secrets, data and virtual environments using a root .dockerignore before building.
+
+For host scheduling, adjust the service user, project path and virtualenv path to match your installation. Create /etc/floatchat/ingestion.env with ARGO_DATA_ROOT and other required settings; restrict its permissions. Install both units in /etc/systemd/system, run systemctl daemon-reload and systemctl enable --now argo-sync.timer. Do not run the separate Python scheduler concurrently. The timer triggers the incremental update script; a running service is not restarted by subsequent timer events. Check journalctl -u argo-sync.service. Test the incremental script manually first. No live deployment has been tested.

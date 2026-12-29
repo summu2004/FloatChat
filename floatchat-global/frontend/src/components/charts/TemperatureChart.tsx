@@ -1,0 +1,1 @@
+import type {Observation} from '../../types';import DynamicChart from './DynamicChart';export default function TemperatureChart({rows}:{rows:Observation[]}){return <DynamicChart chart={{kind:'profile',x:'value',y:'pressure_dbar',reverse_y:true,points:rows.filter(r=>r.parameter==='TEMP').map(r=>({...r}))}}/>}

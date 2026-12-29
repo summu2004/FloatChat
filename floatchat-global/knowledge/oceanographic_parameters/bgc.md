@@ -1,0 +1,2 @@
+# BGC variables
+DOXY (dissolved oxygen), NITRATE, PH_IN_SITU_TOTAL, CHLA, BBP700 and optical irradiance are examples, not guaranteed fields. Read units and parameter-specific data modes from each file. Oxygen concentration and saturation are different quantities. Do not convert mass-specific to volume-specific concentrations without appropriate density. pH is logarithmic; specify the scale and aggregation method. Missing sensor data are not zero.

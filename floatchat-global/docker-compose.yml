@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: floatchat
+      POSTGRES_USER: floatchat
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U floatchat -d floatchat']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: deployment/backend.Dockerfile
+    env_file: .env
+    environment:
+      ARGO_DATA_ROOT: /data
+      DATABASE_URL: postgresql://floatchat:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/floatchat
+    volumes:
+      - ${ARGO_DATA_ROOT:?Set ARGO_DATA_ROOT}:/data
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+  frontend:
+    build:
+      context: frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+        VITE_MAP_STYLE_URL: ${VITE_MAP_STYLE_URL:-}
+    ports:
+      - '127.0.0.1:${FLOATCHAT_PORT:-8080}:80'
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  postgres_data:

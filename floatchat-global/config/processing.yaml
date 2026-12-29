@@ -1,0 +1,8 @@
+workers: 4
+accepted_qc: ['1', '2']
+compression: zstd
+compression_level: 3
+row_group_size: 65536
+measurement_precision: float64
+source_directory: processed/sources
+retain_previous_generations: true

@@ -1,0 +1,9 @@
+duckdb:
+  catalog_directory: catalog
+  read_only_queries: true
+  threads: 4
+  memory_limit: 4GB
+postgres:
+  dsn_env: DATABASE_URL
+  pool_min_size: 1
+  pool_max_size: 5

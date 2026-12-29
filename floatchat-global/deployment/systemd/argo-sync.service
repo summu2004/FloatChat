@@ -1,0 +1,16 @@
+[Unit]
+Description=FloatChat Global incremental Argo update
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=floatchat
+Group=floatchat
+WorkingDirectory=/opt/floatchat-global
+EnvironmentFile=/etc/floatchat/ingestion.env
+ExecStart=/opt/floatchat-global/.venv/bin/python -m scripts.incremental_update
+TimeoutStartSec=infinity
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0027

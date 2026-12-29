@@ -1,0 +1,14 @@
+numpy>=1.26,<3
+pandas>=2.2,<3
+xarray>=2024.6,<2027
+netCDF4>=1.6,<2
+pyarrow>=16,<25
+gsw>=3.6,<4
+duckdb>=1.1,<2
+psycopg[binary]>=3.2,<4
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+pydantic>=2.8,<3
+PyYAML>=6,<7
+pytest>=8,<10
+httpx>=0.27,<1

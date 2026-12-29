@@ -1,0 +1,1 @@
+import {NavLink} from 'react-router-dom'; export default function Sidebar(){return <nav aria-label='Main navigation'>{[['/','Home'],['/chat','AI Chat'],['/explore','Ocean explorer'],['/dashboard','Dashboard'],['/floats','Float details'],['/download','Download'],['/settings','Settings']].map(([p,n])=><NavLink end={p==='/'} key={p} to={p}>{n}</NavLink>)}</nav>}

@@ -1,0 +1,1 @@
+import {Link} from 'react-router-dom'; export default function Navbar(){return <header><Link to='/' className='brand'><img src='/logo.svg' alt=''/> FloatChat Global</Link><span>Global Argo discovery</span></header>}

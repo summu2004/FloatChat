@@ -1,0 +1,1 @@
+import type {HeatmapLayerSpecification} from 'maplibre-gl';export const heatmapLayer:HeatmapLayerSpecification={id:'density',type:'heatmap',source:'observations',paint:{'heatmap-radius':20,'heatmap-opacity':0.8}};

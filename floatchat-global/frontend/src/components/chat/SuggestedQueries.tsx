@@ -1,0 +1,1 @@
+export default function SuggestedQueries({send,busy}:{send:(s:string)=>void;busy:boolean}){return <div className='actions'>{['Show temperature profiles in the Indian Ocean in 2024','Find Argo floats in the North Atlantic','Explain delayed-mode Argo quality control'].map(s=><button className='secondary' disabled={busy} key={s} onClick={()=>send(s)}>{s}</button>)}</div>}

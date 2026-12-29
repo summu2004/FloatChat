@@ -1,0 +1,10 @@
+# Reference defaults; current Python ingestion reads environment variables.
+remote_source: 'vdmzrs.ifremer.fr::argo/'
+data_root_env: ARGO_DATA_ROOT
+sync_interval_seconds: 900
+max_retries: 3
+retry_delay_seconds: 60
+connection_timeout_seconds: 60
+io_timeout_seconds: 300
+minimum_free_space_bytes: 21474836480
+propagate_remote_deletions: false

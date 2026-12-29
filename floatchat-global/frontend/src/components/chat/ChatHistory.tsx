@@ -1,0 +1,1 @@
+import type {Message} from '../../types';import ChatMessage from './ChatMessage';export default function ChatHistory({messages}:{messages:Message[]}){return <section aria-live='polite'>{messages.map((m,i)=><ChatMessage key={i} message={m}/>)}</section>}

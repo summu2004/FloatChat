@@ -1,0 +1,3 @@
+# FloatChat scientific module
+Install numpy, pandas, gsw. Import from scientific.* at project root.
+Inputs are arrays/scalars unless documented. Filter database observations by accepted QC, pressure validity, time/position validity as applicable, and resolve source duplicates before calculations. Pair temperature and salinity on matching profile levels; never mix practical and absolute salinity or in-situ and conservative temperature. TEOS-10 functions require gsw. Heat content is a constant-density approximation, not a full regional heat inventory. Monthly statistics are observation-weighted, not representative global estimates. No automatic extrapolation. Spatial distances use a spherical Earth. No live Argo validation performed.

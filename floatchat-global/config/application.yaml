@@ -1,0 +1,11 @@
+name: FloatChat Global
+api:
+  prefix: /api/v1
+  host: 127.0.0.1
+  port: 8000
+  cors_origins: ['http://localhost:5173']
+frontend:
+  port: 5173
+  api_prefix: /api/v1
+logging:
+  level: INFO

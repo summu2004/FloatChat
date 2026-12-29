@@ -1,0 +1,1 @@
+import type {Query} from '../../types';export default function DepthSelector({q,set}:{q:Query;set:(q:Query)=>void}){return <>{(['min_pressure','max_pressure'] as const).map(k=><label key={k}>{k.replace('_',' ')} (dbar)<input type='number' min='0' value={Number.isNaN(q[k])?'':q[k]} onChange={e=>set({...q,[k]:e.target.valueAsNumber})}/></label>)}</>}

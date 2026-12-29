@@ -1,0 +1,1 @@
+SQL is generated exclusively by the database query builder from validated structured filters. Never execute SQL supplied by a model or user.

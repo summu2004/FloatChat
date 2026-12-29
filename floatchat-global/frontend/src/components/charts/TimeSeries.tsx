@@ -1,0 +1,1 @@
+import type {Observation} from '../../types';import DynamicChart from './DynamicChart';export default function TimeSeries({rows}:{rows:Observation[]}){return <DynamicChart chart={{kind:'scatter',x:'timestamp',y:'value',reverse_y:false,points:rows.map(r=>({...r}))}}/>}

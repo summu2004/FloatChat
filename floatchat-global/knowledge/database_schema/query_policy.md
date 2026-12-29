@@ -1,0 +1,2 @@
+# Query policy
+Use validated structured filters and parameterized read-only queries. Enforce row limits, date and geographic bounds as appropriate. Longitude bounds crossing the antimeridian require OR logic or equivalent spatial predicates. Use UTC and explicit interval endpoints. Distinguish bounded result statistics from full-population aggregates. Never claim an exact global count from a limited result. Do not invent table names or unsupported capabilities.

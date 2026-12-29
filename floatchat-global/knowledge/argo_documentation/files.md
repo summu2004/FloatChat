@@ -1,0 +1,2 @@
+# GDAC files
+Individual profile files, aggregate profiles, metadata, trajectories and technical files serve different purposes. R and D prefixes generally distinguish real-time and delayed-mode core profiles; B and S profile products may overlap core observations. Never count overlapping products as independent samples. Use the GDAC indexes to discover available files and revisions. A float WMO identifier is a string. Cycle, direction and profile index are distinct fields; a cycle can contain multiple profiles.

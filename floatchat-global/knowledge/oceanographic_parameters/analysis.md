@@ -1,0 +1,2 @@
+# Scientific analysis
+Use paired observations for temperature–salinity diagrams and density calculations. Interpolate within a profile only over supported pressure intervals; report gaps and avoid extrapolation. Ocean heat content requires a defined depth interval, reference temperature, density and heat capacity assumptions. Profile averages, float averages and area-weighted ocean averages are different estimands. Argo sampling is irregular; a simple sample mean is not a global ocean mean. Report sample counts, coverage and units.

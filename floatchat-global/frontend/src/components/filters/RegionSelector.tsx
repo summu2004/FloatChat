@@ -1,0 +1,1 @@
+import type {Query} from '../../types';export default function RegionSelector({q,set}:{q:Query;set:(q:Query)=>void}){return <>{(['south','north','west','east'] as const).map(k=><label key={k}>{k} (°)<input type='number' step='any' value={Number.isNaN(q[k])?'':q[k]} onChange={e=>set({...q,[k]:e.target.valueAsNumber})}/></label>)}</>}
