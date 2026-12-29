@@ -17,7 +17,7 @@ jobs:
       run:
         working-directory: floatchat-global
     env:
-      ARGO_DATA_ROOT: ${{ runner.temp }}/floatchat-data
+      ARGO_DATA_ROOT: /tmp/floatchat-data
       QWEN_BASE_URL: http://127.0.0.1:9/v1
       QWEN_API_KEY: ci-placeholder
       QWEN_MODEL: ci-placeholder
